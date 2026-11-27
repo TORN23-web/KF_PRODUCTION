@@ -67,6 +67,9 @@
           makeHeaderLink(null);
           if (accountPage) renderAccount();
         }
+        // Обновляем ссылку администратора после восстановления, смены или завершения сессии.
+        // Запускаем после callback, чтобы не удерживать внутреннюю блокировку Supabase.
+        Promise.resolve().then(() => refreshAdminLink());
       });
       return client;
     })();
