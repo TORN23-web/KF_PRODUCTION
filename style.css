@@ -1402,3 +1402,32 @@ html body .okko-footer .brand > img.brand-logo {
 
 /* Постер ЗОНА 0: показываем исходное изображение полностью, без обрезки */
 .okko-poster.zona0-poster{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#000!important}
+
+/* Final logo fit fix: always show the complete wide wordmark */
+html body a.brand > img.brand-logo,
+html body .okko-header a.brand > img.brand-logo,
+html body .okko-footer a.brand > img.brand-logo {
+  width: min(220px, 32vw) !important;
+  height: 52px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 220px !important;
+  max-height: 52px !important;
+  flex: 0 1 220px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+@media (max-width: 650px) {
+  html body a.brand > img.brand-logo,
+  html body .okko-header a.brand > img.brand-logo,
+  html body .okko-footer a.brand > img.brand-logo {
+    width: min(180px, 42vw) !important;
+    height: 42px !important;
+    min-width: 0 !important;
+    max-width: 180px !important;
+    max-height: 42px !important;
+    flex-basis: 180px !important;
+  }
+}
