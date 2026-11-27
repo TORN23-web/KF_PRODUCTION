@@ -1299,38 +1299,37 @@ body {
 }
 
 
-/* Hard override: same footprint as the original KF graphic mark */
+/* Display the supplied wide KF Production wordmark at a readable size */
 html body .brand > img.brand-logo,
 html body .okko-header .brand > img.brand-logo,
 html body .okko-footer .brand > img.brand-logo {
   box-sizing: border-box !important;
   display: block !important;
-  width: 38px !important;
-  height: 38px !important;
-  min-width: 38px !important;
-  min-height: 38px !important;
-  max-width: 38px !important;
-  max-height: 38px !important;
-  flex: 0 0 38px !important;
-  object-fit: cover !important;
-  border-radius: 15px !important;
+  width: clamp(140px, 18vw, 220px) !important;
+  height: 52px !important;
+  min-width: 140px !important;
+  min-height: 52px !important;
+  max-width: 220px !important;
+  max-height: 52px !important;
+  flex: 0 1 auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 5px !important;
   overflow: hidden !important;
 }
 @media (max-width: 650px) {
   html body .brand > img.brand-logo,
   html body .okko-header .brand > img.brand-logo,
   html body .okko-footer .brand > img.brand-logo {
-    width: 31px !important;
-    height: 31px !important;
-    min-width: 31px !important;
-    min-height: 31px !important;
-    max-width: 31px !important;
-    max-height: 31px !important;
-    flex-basis: 31px !important;
-    border-radius: 13px !important;
+    width: 140px !important;
+    height: 42px !important;
+    min-width: 140px !important;
+    min-height: 42px !important;
+    max-width: 140px !important;
+    max-height: 42px !important;
+    flex-basis: 140px !important;
   }
 }
-
 /* Moderate corner radius for the supplied photo logo */
 html body .brand > img.brand-logo,
 html body .okko-header .brand > img.brand-logo,
