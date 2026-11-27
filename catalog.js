@@ -17,11 +17,14 @@
     const image=safeUrl(posterSource);if(image)poster.style.backgroundImage='url("'+image+'")';
     poster.style.backgroundSize=item.id==='zona0'?'contain':'cover';poster.style.backgroundPosition='center';poster.style.backgroundRepeat='no-repeat';
     const kicker=document.createElement('span');kicker.className='okko-poster-kicker';kicker.textContent=item.kind==='series'?'KF SERIES':'KF ORIGINALS';
-    const title=document.createElement('b');title.textContent=item.title||'Без названия';
+    const title=document.createElement('b');
+    title.textContent=item.id==='zona0'?'Зона 0':(item.title||'Без названия');
     const play=document.createElement('span');play.className='okko-card-play';play.textContent='▶';poster.append(kicker,title,play);
     const meta=document.createElement('div');meta.className='okko-movie-meta';const type=document.createElement('span');
     type.textContent=(item.kind==='series'?'СЕРИАЛ':'ФИЛЬМ')+(item.year?' · '+item.year:'');
-    const name=document.createElement('b');name.textContent=item.title||'Без названия';meta.append(type,name);
+    const name=document.createElement('b');
+    name.textContent=item.id==='zona0'?'Зона 0':(item.title||'Без названия');
+    meta.append(type,name);
     if(item.releaseAt&&new Date(item.releaseAt).getTime()>Date.now()){const release=document.createElement('small');release.className='kf-premiere-countdown';release.dataset.release=item.releaseAt;meta.append(release);}
     a.append(poster,meta);return a;
   }
@@ -111,7 +114,7 @@
     // Для широкого слайдера считаем повтором одинаковый video URL (или ID, если видео нет).
     const uniqueSlides=[...new Map(candidates.map(x=>{const identity=String(x.video||x.id||'').trim().toLocaleLowerCase('ru');return [identity,x];})).values()];
     const slides=uniqueSlides.slice(0,8);let index=0,timer=null;dotsHost.replaceChildren();dotsHost.hidden=slides.length<=1;
-    const show=i=>{index=(i+slides.length)%slides.length;const x=slides[index];title.textContent=x.title;desc.textContent=x.description||'Оригинальный проект KF Production.';watch.href='detail.html?id='+encodeURIComponent(x.id);watch.innerHTML='<span>▶</span> '+(x.kind==='series'?'Смотреть':'Смотреть фильм');number.textContent=String(index+1).padStart(2,'0');const poster=safeUrl(x.poster);if(poster){art.style.backgroundImage='linear-gradient(90deg,rgba(8,9,13,.96) 0%,rgba(8,9,13,.55) 45%,rgba(8,9,13,.08) 100%),url("'+poster+'")';art.style.backgroundSize='cover';art.style.backgroundPosition='center';art.style.backgroundRepeat='no-repeat';}[...dotsHost.children].forEach((b,j)=>{b.classList.toggle('selected',j===index);b.setAttribute('aria-current',j===index?'true':'false');});};
+    const show=i=>{index=(i+slides.length)%slides.length;const x=slides[index];title.textContent=x.id==='zona0'?'Зона 0':x.title;desc.textContent=x.description||'Оригинальный проект KF Production.';watch.href='detail.html?id='+encodeURIComponent(x.id);watch.innerHTML='<span>▶</span> '+(x.kind==='series'?'Смотреть':'Смотреть фильм');number.textContent=String(index+1).padStart(2,'0');const poster=safeUrl(x.poster);if(poster){art.style.backgroundImage='linear-gradient(90deg,rgba(8,9,13,.96) 0%,rgba(8,9,13,.55) 45%,rgba(8,9,13,.08) 100%),url("'+poster+'")';art.style.backgroundSize='cover';art.style.backgroundPosition='center';art.style.backgroundRepeat='no-repeat';}[...dotsHost.children].forEach((b,j)=>{b.classList.toggle('selected',j===index);b.setAttribute('aria-current',j===index?'true':'false');});};
     slides.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Рекомендация '+(i+1));b.addEventListener('click',()=>show(i));dotsHost.append(b);});
     const prev=$('#recommendedPrev'),next=$('#recommendedNext');
     if(slides.length>1){prev.hidden=false;next.hidden=false;prev.onclick=()=>show(index-1);next.onclick=()=>show(index+1);timer=setInterval(()=>show(index+1),5000);}else{prev.hidden=true;next.hidden=true;}
