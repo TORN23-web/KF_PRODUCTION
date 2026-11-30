@@ -100,8 +100,10 @@
           const direction=x<mouse.x?-1:1;
           const shift=Math.max(1,Math.ceil((16-dist)/10));
           const rawTarget=bi+direction*shift;
+          const targetX=rawTarget*5+2.5;
           const moved=Math.min(pile[bi],1.2*strength);
-          if((rawTarget<firstBrush || rawTarget>lastBrush) && moved>0){
+          // Проверяем реальные границы плеера, а не округлённые номера крайних ячеек.
+          if((targetX<pr.left || targetX>pr.right) && moved>0){
             // У края плеера курсор выталкивает снег наружу; выброшенный снег падает быстрее.
             pile[bi]=Math.max(0,pile[bi]-moved);
             const edgeX=direction<0 ? pr.left-2 : pr.right+2;
