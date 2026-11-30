@@ -6,8 +6,19 @@
   <meta name="theme-color" content="#080910">
   <title>Просмотр — KF Production</title>
   <link rel="stylesheet" href="style.css?v=20261130b"><link rel="stylesheet" href="features.css?v=2">
-<link rel="icon" type="image/png" sizes="128x128" href="assets/site-favicon-rounded.png?v=1"><link rel="shortcut icon" type="image/png" href="assets/site-favicon-rounded.png?v=1"><link rel="apple-touch-icon" sizes="128x128" href="assets/site-favicon-rounded.png?v=1"></head>
+<link rel="icon" type="image/png" sizes="128x128" href="assets/site-favicon-rounded.png?v=1"><link rel="shortcut icon" type="image/png" href="assets/site-favicon-rounded.png?v=1"><link rel="apple-touch-icon" sizes="128x128" href="assets/site-favicon-rounded.png?v=1"><style id="kf-xmas-visual-fix">
+#kf-xmas-snow{position:fixed!important;inset:0!important;z-index:2147483646!important;pointer-events:none!important;opacity:.72!important;background-image:radial-gradient(2px 2px at 18px 24px,#fff 98%,transparent),radial-gradient(2px 2px at 78px 88px,#dff4ff 98%,transparent),radial-gradient(3px 3px at 138px 48px,#fff 98%,transparent),radial-gradient(2px 2px at 208px 138px,#fff 98%,transparent),radial-gradient(2px 2px at 248px 18px,#dff4ff 98%,transparent)!important;background-size:280px 180px!important;animation:kfXmasSnowFall 13s linear infinite!important}
+#kf-xmas-garland{position:fixed!important;top:0!important;left:0!important;right:0!important;height:52px!important;z-index:2147483647!important;pointer-events:none!important;filter:drop-shadow(0 2px 5px #0008)!important}
+#kf-xmas-garland svg{display:block!important;width:100%!important;height:52px!important;overflow:visible!important}
+@keyframes kfXmasSnowFall{from{background-position:0 -180px}to{background-position:65px 100vh}}
+@media(max-width:650px){#kf-xmas-snow{opacity:.58!important}#kf-xmas-garland,#kf-xmas-garland svg{height:42px!important}}
+@media(prefers-reduced-motion:reduce){#kf-xmas-snow{animation:none!important}}
+</style>
+</head>
 <body>
+<div id="kf-xmas-snow" aria-hidden="true"></div>
+<div id="kf-xmas-garland" aria-hidden="true"><svg viewBox="0 0 1200 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 5 Q75 43 150 5 T300 5 T450 5 T600 5 T750 5 T900 5 T1050 5 T1200 5" fill="none" stroke="#d7dce5" stroke-width="2" opacity=".8"/><g stroke="#333" stroke-width="2"><path d="M55 19v5 M130 22v5 M205 19v5 M280 22v5 M355 19v5 M430 22v5 M505 19v5 M580 22v5 M655 19v5 M730 22v5 M805 19v5 M880 22v5 M955 19v5 M1030 22v5 M1105 19v5 M1180 22v5"/></g><g stroke="#ffffff88" stroke-width="1"><circle cx="55" cy="28" r="5" fill="#ffd36a"/><circle cx="130" cy="31" r="5" fill="#72ddff"/><circle cx="205" cy="28" r="5" fill="#ff83a6"/><circle cx="280" cy="31" r="5" fill="#83e7a5"/><circle cx="355" cy="28" r="5" fill="#ffd36a"/><circle cx="430" cy="31" r="5" fill="#72ddff"/><circle cx="505" cy="28" r="5" fill="#ff83a6"/><circle cx="580" cy="31" r="5" fill="#83e7a5"/><circle cx="655" cy="28" r="5" fill="#ffd36a"/><circle cx="730" cy="31" r="5" fill="#72ddff"/><circle cx="805" cy="28" r="5" fill="#ff83a6"/><circle cx="880" cy="31" r="5" fill="#83e7a5"/><circle cx="955" cy="28" r="5" fill="#ffd36a"/><circle cx="1030" cy="31" r="5" fill="#72ddff"/><circle cx="1105" cy="28" r="5" fill="#ff83a6"/><circle cx="1180" cy="31" r="5" fill="#83e7a5"/></g></svg></div>
+
   <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="topbar okko-header">
     <a class="brand" href="index.html"><img class="brand-logo" src="assets/kf-production-logo-new.png?v=1" alt="KF Production" width="220" height="52" style="width:clamp(140px,18vw,220px);height:52px;min-width:0;max-width:220px;object-fit:cover;object-position:center;border-radius:0;display:block;flex:0 1 auto;"></a>
