@@ -26,7 +26,7 @@
   }
   function addFlake(y=-rand(5,h)) {
     const r=rand(1.2,3.2);
-    flakes.push({x:rand(0,w),y,r,vx:rand(-.35,.35),vy:rand(.85,1.8),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
+    flakes.push({x:rand(0,w),y,r,vx:rand(-.35,.35),vy:rand(.45,.9),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
   }
   resize();
   for(let i=0;i<Math.min(320,Math.floor(innerWidth/4));i++) addFlake(rand(0,innerHeight));
@@ -46,7 +46,7 @@
     for(let i=flakes.length-1;i>=0;i--){
       const f=flakes[i];
       if(!f.landed){
-        f.vy=Math.min(3.2,f.vy+0.012*dt);
+        f.vy=Math.min(1.8,f.vy+0.006*dt);
         f.vx+=Math.sin((f.y+f.spin)*.012)*.018;
         if(mouse.active){
           const dx=f.x-mouse.x,dy=f.y-mouse.y,dist=Math.hypot(dx,dy);
@@ -69,7 +69,7 @@
             continue;
           }
         }
-        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vy=rand(.85,1.8)}
+        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vy=rand(.45,.9)}
       } else {
         const bi=Math.max(0,Math.min(bins-1,Math.floor(f.x/5)));
         if(mouse.active && Math.hypot(f.x-mouse.x,f.y-mouse.y)<14){
