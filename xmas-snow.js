@@ -36,10 +36,10 @@
   }
   function addFlake(y=-rand(5,h)) {
     const r=rand(1.2,3.2);
-    flakes.push({x:rand(0,w),y,r,vx:rand(-.35,.35),vy:rand(.25,.5),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
+    flakes.push({x:rand(0,w),y,r,vx:0,vy:rand(.25,.5),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
   }
   resize();
-  for(let i=0;i<Math.min(320,Math.floor(innerWidth/4));i++) addFlake(rand(0,innerHeight));
+  for(let i=0;i<Math.min(160,Math.floor(innerWidth/8));i++) addFlake(rand(0,innerHeight));
   function playerRect() {
     const el=document.querySelector('#video-shell, #trailer-video-shell');
     if(!el) return null;
@@ -58,7 +58,6 @@
       const f=flakes[i];
       if(!f.landed){
         f.vy=Math.min(1.0,f.vy+0.003*dt);
-        f.vx+=Math.sin((f.y+f.spin)*.012)*.018;
         if(mouse.active){
           const dx=f.x-mouse.x,dy=f.y-mouse.y,dist=Math.hypot(dx,dy);
           if(dist<24 && dist>0.1){
@@ -80,7 +79,7 @@
             continue;
           }
         }
-        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vy=rand(.25,.5)}
+        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vx=0;f.vy=rand(.25,.5)}
       } else {
         const bi=Math.max(0,Math.min(bins-1,Math.floor(f.x/5)));
         if(mouse.active && Math.hypot(f.x-mouse.x,f.y-mouse.y)<14){
@@ -167,8 +166,8 @@
       }
       ctx.shadowBlur=0;
     }
-    if(flakes.length<700 && Math.random()<.82) addFlake(-4);
-    if(flakes.length>850) flakes.splice(0,flakes.length-850);
+    if(flakes.length<400 && Math.random()<.45) addFlake(-4);
+    if(flakes.length>450) flakes.splice(0,flakes.length-450);
     requestAnimationFrame(frame);
   }
   window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.active=true},{passive:true});
