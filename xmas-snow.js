@@ -26,7 +26,7 @@
   }
   function addFlake(y=-rand(5,h)) {
     const r=rand(1.2,3.2);
-    flakes.push({x:rand(0,w),y,r,vx:rand(-.35,.35),vy:rand(.45,.9),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
+    flakes.push({x:rand(0,w),y,r,vx:rand(-.35,.35),vy:rand(.25,.5),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
   }
   resize();
   for(let i=0;i<Math.min(320,Math.floor(innerWidth/4));i++) addFlake(rand(0,innerHeight));
@@ -46,7 +46,7 @@
     for(let i=flakes.length-1;i>=0;i--){
       const f=flakes[i];
       if(!f.landed){
-        f.vy=Math.min(1.8,f.vy+0.006*dt);
+        f.vy=Math.min(1.0,f.vy+0.003*dt);
         f.vx+=Math.sin((f.y+f.spin)*.012)*.018;
         if(mouse.active){
           const dx=f.x-mouse.x,dy=f.y-mouse.y,dist=Math.hypot(dx,dy);
@@ -69,7 +69,7 @@
             continue;
           }
         }
-        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vy=rand(.45,.9)}
+        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vy=rand(.25,.5)}
       } else {
         const bi=Math.max(0,Math.min(bins-1,Math.floor(f.x/5)));
         if(mouse.active && Math.hypot(f.x-mouse.x,f.y-mouse.y)<14){
@@ -99,12 +99,31 @@
           // Курсор не стирает снег: сдвигает его в сторону, как маленький снежный валик.
           const direction=x<mouse.x?-1:1;
           const shift=Math.max(1,Math.ceil((16-dist)/10));
-          const target=Math.max(firstBrush,Math.min(lastBrush,bi+direction*shift));
-          const capacity=Math.max(0,75-pile[target]);
-          const moved=Math.min(pile[bi],capacity,0.9*strength);
-          if(target!==bi && moved>0){
-            pile[bi]-=moved;
-            pile[target]+=moved;
+          const rawTarget=bi+direction*shift;
+          const moved=Math.min(pile[bi],1.2*strength);
+          if((rawTarget<firstBrush || rawTarget>lastBrush) && moved>0){
+            // У края плеера курсор выталкивает снег наружу; выброшенный снег падает быстрее.
+            pile[bi]=Math.max(0,pile[bi]-moved);
+            const edgeX=direction<0 ? pr.left-2 : pr.right+2;
+            const edgeY=pr.top-pile[bi]-rand(0,2);
+            flakes.push({
+              x:Math.max(0,Math.min(w,edgeX)),
+              y:edgeY,
+              r:rand(1.5,2.8),
+              vx:direction*rand(1.4,2.5),
+              vy:rand(2.4,3.4),
+              a:rand(.65,.95),
+              spin:rand(0,6.28),
+              landed:false
+            });
+          } else {
+            const target=Math.max(firstBrush,Math.min(lastBrush,rawTarget));
+            const capacity=Math.max(0,75-pile[target]);
+            const shifted=Math.min(moved,capacity);
+            if(target!==bi && shifted>0){
+              pile[bi]-=shifted;
+              pile[target]+=shifted;
+            }
           }
         }
       }
