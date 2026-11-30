@@ -1457,3 +1457,58 @@ html::after {
 @media (prefers-reduced-motion: reduce) {
   html::before, html::after { animation: none !important; }
 }
+
+
+/* KF Production — исправленное новогоднее оформление: поверх фона страницы */
+html::before, html::after { content: none !important; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: -220px 0 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: .78;
+  background-image:
+    radial-gradient(3px 3px at 24px 32px, rgba(255,255,255,.95) 98%, transparent),
+    radial-gradient(2px 2px at 88px 112px, rgba(210,232,255,.95) 98%, transparent),
+    radial-gradient(3px 3px at 166px 62px, rgba(255,255,255,.9) 98%, transparent),
+    radial-gradient(2px 2px at 224px 174px, rgba(225,239,255,.9) 98%, transparent),
+    radial-gradient(2px 2px at 48px 198px, rgba(255,255,255,.85) 98%, transparent);
+  background-size: 260px 220px;
+  animation: kf-snow-fall-visible 14s linear infinite;
+}
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 42px;
+  z-index: 9999;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12px 18px, #fff4bf 0 2px, #ffc95e 3px, rgba(255,190,75,.22) 5px, transparent 7px),
+    radial-gradient(circle at 42px 25px, #e4faff 0 2px, #69dfff 3px, rgba(105,223,255,.2) 5px, transparent 7px),
+    radial-gradient(circle at 72px 18px, #ffe8ee 0 2px, #ff799e 3px, rgba(255,121,158,.2) 5px, transparent 7px),
+    radial-gradient(circle at 102px 25px, #e8ffe9 0 2px, #7be6a2 3px, rgba(123,230,162,.2) 5px, transparent 7px),
+    linear-gradient(180deg, transparent 0 11px, rgba(190,205,220,.7) 12px 13px, transparent 14px);
+  background-size: 120px 40px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 5px rgba(255,210,110,.48));
+  animation: kf-lights-twinkle-visible 2.8s ease-in-out infinite alternate;
+}
+@keyframes kf-snow-fall-visible {
+  from { background-position: 0 -220px; }
+  to { background-position: 55px 100vh; }
+}
+@keyframes kf-lights-twinkle-visible {
+  from { opacity: .78; filter: drop-shadow(0 0 3px rgba(255,210,110,.35)); }
+  to { opacity: 1; filter: drop-shadow(0 0 8px rgba(255,210,110,.8)); }
+}
+@media (max-width: 650px) {
+  body::before { opacity: .62; }
+  body::after { height: 36px; background-size: 100px 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none !important; }
+}
