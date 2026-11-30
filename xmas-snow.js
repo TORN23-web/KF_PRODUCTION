@@ -26,7 +26,7 @@
   }
   function addFlake(y=-rand(5,h)) {
     const r=rand(1.2,3.2);
-    flakes.push({x:rand(0,w),y,r,vx:rand(-.35,.35),vy:rand(.18,.55),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
+    flakes.push({x:rand(0,w),y,r,vx:rand(-.35,.35),vy:rand(.85,1.8),a:rand(.45,.95),spin:rand(0,6.28),landed:false});
   }
   resize();
   for(let i=0;i<Math.min(320,Math.floor(innerWidth/4));i++) addFlake(rand(0,innerHeight));
@@ -37,15 +37,17 @@
     if(r.bottom<0 || r.top>h || r.width<10) return null;
     return r;
   }
-  function frame() {
+  let lastFrameTime=0;
+  function frame(now) {
+    const dt=lastFrameTime ? Math.min(2.5,(now-lastFrameTime)/16.67) : 1;
+    lastFrameTime=now;
     ctx.clearRect(0,0,w,h);
     const pr=playerRect();
-    const dt=1;
     for(let i=flakes.length-1;i>=0;i--){
       const f=flakes[i];
       if(!f.landed){
-        f.vy=Math.min(1.05,f.vy+0.0025*dt);
-        f.vx+=Math.sin((f.y+f.spin)*.012)*.006;
+        f.vy=Math.min(3.2,f.vy+0.012*dt);
+        f.vx+=Math.sin((f.y+f.spin)*.012)*.018;
         if(mouse.active){
           const dx=f.x-mouse.x,dy=f.y-mouse.y,dist=Math.hypot(dx,dy);
           if(dist<24 && dist>0.1){
@@ -67,7 +69,7 @@
             continue;
           }
         }
-        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vy=rand(.18,.55)}
+        if(f.y>h+8){f.y=-8;f.x=rand(0,w);f.vy=rand(.85,1.8)}
       } else {
         const bi=Math.max(0,Math.min(bins-1,Math.floor(f.x/5)));
         if(mouse.active && Math.hypot(f.x-mouse.x,f.y-mouse.y)<14){
