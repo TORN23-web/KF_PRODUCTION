@@ -8,10 +8,18 @@
   canvas.id = 'kf-physics-snow';
   Object.assign(canvas.style, {
     position: 'fixed', inset: '0', width: '100%', height: '100%',
-    zIndex: '2147483647', pointerEvents: 'none'
+    zIndex: '2147483646', pointerEvents: 'none'
   });
   document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
+  const fallingCanvas = document.createElement('canvas');
+  fallingCanvas.id = 'kf-falling-snow';
+  Object.assign(fallingCanvas.style, {
+    position: 'fixed', inset: '0', width: '100%', height: '100%',
+    zIndex: '2147483650', pointerEvents: 'none'
+  });
+  document.body.appendChild(fallingCanvas);
+  const fallingCtx = fallingCanvas.getContext('2d');
   let w = 0, h = 0, dpr = 1, flakes = [], pile = [], bins = 0;
   const mouse = { x: -9999, y: -9999, active: false };
   const rand = (a,b) => a + Math.random() * (b-a);
@@ -19,7 +27,9 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight;
     canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    fallingCanvas.width = canvas.width; fallingCanvas.height = canvas.height;
     ctx.setTransform(dpr,0,0,dpr,0,0);
+    fallingCtx.setTransform(dpr,0,0,dpr,0,0);
     bins = Math.ceil(w/5);
     const prev = pile; pile = new Array(bins).fill(0);
     if (prev.length) for (let i=0;i<Math.min(prev.length,bins);i++) pile[i]=prev[i];
@@ -42,6 +52,7 @@
     const dt=lastFrameTime ? Math.min(2.5,(now-lastFrameTime)/16.67) : 1;
     lastFrameTime=now;
     ctx.clearRect(0,0,w,h);
+    fallingCtx.clearRect(0,0,w,h);
     const pr=playerRect();
     for(let i=flakes.length-1;i>=0;i--){
       const f=flakes[i];
@@ -77,14 +88,14 @@
           pile[bi]=Math.max(0,pile[bi]-f.r*.72);
         }
       }
-      ctx.globalAlpha=f.a;
-      ctx.fillStyle='#f8fcff';
-      ctx.shadowColor='#d9f3ff'; ctx.shadowBlur=f.r*2.2;
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
-      ctx.shadowBlur=0;
+      fallingCtx.globalAlpha=f.a;
+      fallingCtx.fillStyle='#f8fcff';
+      fallingCtx.shadowColor='#d9f3ff'; fallingCtx.shadowBlur=f.r*2.2;
+      fallingCtx.beginPath(); fallingCtx.arc(f.x,f.y,f.r,0,Math.PI*2); fallingCtx.fill();
+      fallingCtx.shadowBlur=0;
       if(f.landed && Math.random()<.0015) f.spin+=.2;
     }
-    ctx.globalAlpha=1;
+    fallingCtx.globalAlpha=1;
     // Курсор отталкивает и перераспределяет уже накопившийся снег.
     if(pr && mouse.active){
       const firstBrush=Math.max(0,Math.floor(pr.left/5));
