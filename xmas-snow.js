@@ -63,7 +63,7 @@
           const surface=pr.top-pile[bi]-f.r;
           if(f.y>=surface){
             f.y=surface; f.vy=0; f.vx*=.25; f.landed=true;
-            pile[bi]=Math.min(75,pile[bi]+f.r*.9);
+            pile[bi]=Math.min(20,pile[bi]+f.r*.9);
             // Осевший снег остаётся в профиле pile, а частица освобождает место для нового снегопада.
             flakes.splice(i,1);
             continue;
@@ -118,7 +118,7 @@
             });
           } else {
             const target=Math.max(firstBrush,Math.min(lastBrush,rawTarget));
-            const capacity=Math.max(0,75-pile[target]);
+            const capacity=Math.max(0,20-pile[target]);
             const shifted=Math.min(moved,capacity);
             if(target!==bi && shifted>0){
               pile[bi]-=shifted;
