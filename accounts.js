@@ -1,9 +1,8 @@
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
   function installMobileBottomNav() {
-    const header = $('.topbar');
     const page = location.pathname.split('/').pop() || 'index.html';
-    if (!header || $('#kf-mobile-bottom-nav')) return;
+    if (!document.body || $('#kf-mobile-bottom-nav')) return;
     const nav = document.createElement('nav');
     nav.id = 'kf-mobile-bottom-nav';
     nav.className = 'kf-mobile-bottom-nav';
@@ -20,8 +19,7 @@
     else if (page === 'detail.html' || page === 'player.html') active = 'catalog';
     nav.innerHTML = items.map(item => '<a class="kf-mobile-nav-item'+(item.key===active?' active':'')+'" href="'+item.href+'"'+(item.key===active?' aria-current="page"':'')+'>'+item.icon+'<span>'+item.label+'</span></a>').join('');
     document.body.appendChild(nav);
-    const menu = $('.menu-toggle', header);
-    if (menu) menu.setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('.menu-toggle').forEach(menu => menu.setAttribute('aria-hidden', 'true'));
   }
   installMobileBottomNav();
   let supabaseClientPromise;

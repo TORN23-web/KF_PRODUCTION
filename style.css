@@ -1558,3 +1558,10 @@ body::after {
   .kf-mobile-nav-item { font-size:9px; }
   .kf-mobile-nav-item svg { width:20px; height:20px; }
 }
+
+/* Mobile navigation visibility fix */
+@media (max-width: 650px) {
+  #kf-mobile-bottom-nav { display:grid !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important; }
+  #kf-mobile-bottom-nav .kf-mobile-nav-item { display:flex !important; }
+  .topbar .menu-toggle, .okko-header .menu-toggle { display:none !important; }
+}
