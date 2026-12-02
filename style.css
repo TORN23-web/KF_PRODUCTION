@@ -925,6 +925,14 @@ footer, .okko-footer { border-top-color: var(--kf-line); }
   .top-cta, .okko-more-button, .button-outline { transition: none; }
 }
 
+/* Верхняя панель поверх интерфейса и плееров; падающий снег остаётся над ней. */
+.topbar, .okko-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 2147483646 !important;
+  isolation: isolate;
+}
+
 
 /* Mobile navigation: keep account actions inside the hamburger panel */
 @media (max-width: 650px) {
@@ -1512,6 +1520,12 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none !important; }
 }
+
+
+/* KF: порядок слоёв — верхняя панель над интерфейсом, падающий снег над панелью */
+.topbar,.topbar.okko-header{position:sticky!important;top:0!important;z-index:2147483649!important}
+#video-shell,#trailer-video-shell{position:relative!important;z-index:1!important;isolation:isolate!important}
+#kf-xmas-garland{z-index:2147483647!important}
 
 /* Нижняя мобильная навигация KF Production */
 .kf-mobile-bottom-nav { display:none; }
