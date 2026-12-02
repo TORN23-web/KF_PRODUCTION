@@ -1,5 +1,29 @@
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
+  function installMobileBottomNav() {
+    const header = $('.topbar');
+    const page = location.pathname.split('/').pop() || 'index.html';
+    if (!header || $('#kf-mobile-bottom-nav')) return;
+    const nav = document.createElement('nav');
+    nav.id = 'kf-mobile-bottom-nav';
+    nav.className = 'kf-mobile-bottom-nav';
+    nav.setAttribute('aria-label', 'Нижняя навигация');
+    const items = [
+      { key:'home', label:'Главная', href:'index.html', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>' },
+      { key:'catalog', label:'Каталог', href:'index.html#series', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' },
+      { key:'favorites', label:'Избранное', href:'account.html#favoriteList', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>' },
+      { key:'profile', label:'Профиль', href:'account.html', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>' }
+    ];
+    let active = '';
+    if (page === 'account.html') active = location.hash === '#favoriteList' ? 'favorites' : 'profile';
+    else if (page === 'index.html' || page === '') active = location.hash === '#series' ? 'catalog' : 'home';
+    else if (page === 'detail.html' || page === 'player.html') active = 'catalog';
+    nav.innerHTML = items.map(item => '<a class="kf-mobile-nav-item'+(item.key===active?' active':'')+'" href="'+item.href+'"'+(item.key===active?' aria-current="page"':'')+'>'+item.icon+'<span>'+item.label+'</span></a>').join('');
+    document.body.appendChild(nav);
+    const menu = $('.menu-toggle', header);
+    if (menu) menu.setAttribute('aria-hidden', 'true');
+  }
+  installMobileBottomNav();
   let supabaseClientPromise;
   let activeProfileId = localStorage.getItem('kf-active-profile') || '';
   async function resolveProfile(sb, user) {
@@ -403,6 +427,7 @@
       $('#favoritesEmpty').hidden=favorites.length>0;
       $('#progressEmpty').hidden=progressItems.length>0;
       removeDuplicateAccountSections(profile);
+      if(location.hash==='#favoriteList') requestAnimationFrame(()=>$('#favoriteList')?.scrollIntoView({block:'start',behavior:'smooth'}));
     } catch(e) { if (renderVersion === accountRenderVersion) $('#accountMessage').textContent=e.message; }
     if(next) continueButton.hidden=false;
     continueButton.onclick=()=>location.href=next||'index.html';

@@ -1512,3 +1512,35 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none !important; }
 }
+
+/* Нижняя мобильная навигация KF Production */
+.kf-mobile-bottom-nav { display:none; }
+@media (max-width:650px) {
+  body { padding-bottom:calc(68px + env(safe-area-inset-bottom, 0px)) !important; }
+  .menu-toggle { display:none !important; }
+  .topbar .main-nav { display:none !important; }
+  .kf-mobile-bottom-nav {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    position:fixed; left:0; right:0; bottom:0; z-index:2147483648;
+    min-height:64px; padding:7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    background:rgba(10,12,22,.96); border-top:1px solid rgba(190,205,255,.16);
+    box-shadow:0 -10px 32px rgba(0,0,0,.32); backdrop-filter:blur(22px) saturate(150%);
+    -webkit-backdrop-filter:blur(22px) saturate(150%);
+  }
+  .kf-mobile-nav-item {
+    min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; color:#969db5; font-size:10px; font-weight:600; line-height:1.15;
+    text-decoration:none; -webkit-tap-highlight-color:transparent;
+  }
+  .kf-mobile-nav-item svg {
+    width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8;
+    stroke-linecap:round; stroke-linejoin:round; transition:transform .18s ease,color .18s ease;
+  }
+  .kf-mobile-nav-item.active { color:#a9eaff; }
+  .kf-mobile-nav-item.active svg { transform:translateY(-1px); }
+  .kf-mobile-nav-item:active svg { transform:scale(.92); }
+}
+@media (max-width:360px) {
+  .kf-mobile-nav-item { font-size:9px; }
+  .kf-mobile-nav-item svg { width:20px; height:20px; }
+}
